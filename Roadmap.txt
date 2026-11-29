@@ -1,0 +1,192 @@
+Study Plan: Process Automation to Gulf Controls Engineer
+Prepared for Fuad Faisal · 29 November 2026 · About 6 hours a week, Saturdays and Sundays · December 2026 to June 2027
+1. The decision in one page
+Main track: process automation, aimed at Gulf DCS/SIS control-systems roles. Robotics is parked, not abandoned.
+Why this track:
+• Your current job already builds it. You do PLC logic and HMI for small-to-medium process industries, which is the base of a control-systems engineer in oil and gas, power and water. Robotics would mean changing jobs and starting at the bottom of a new stack, because robot roles ask for hands-on robot experience that Cedas cannot give you.
+• Both paths are experience-gated, so put your effort where your experience is already accumulating. Gulf control-systems postings skew senior (typically 5 to 12 years), and every year at Cedas counts toward them.
+• The Gulf ceiling is higher and more durable than the India robotics pay data suggests. Aggregator salary data is noisy, so treat all figures as rough.
+• Process skills carry over into robotics later. Safety, networking, electrical work, PLC logic and commissioning habits are shared. Robot-specific skills (RAPID, KRL, frames) can be learned in months once a robot job exists.
+Risks to keep in mind:
+• It takes years to reach the senior roles.
+• There are no free DCS simulators, so you learn concepts first and platform detail on the job.
+• Gulf hiring is affected by local-hiring policies (general market knowledge, not researched here).
+What would change this decision (review at Month 12): a robotics integrator shows real interest in you, Cedas starts robot or vision projects, or you find you dislike process work.
+2. Your weekly rhythm
+Budget: about 6 hours a week, plus an optional 20-minute weekday Python habit.
+• Saturday, about 3 hours: one new concept for the month's main topic, then build or test something with it straight away. Start with a 15-minute recap of last weekend.
+• Sunday, 1.5 hours: practice and extend Saturday's topic.
+• Sunday, 1.5 hours: code lab. Python in Month 1, SCL from Month 2 onward.
+• Weekdays, optional: about 20 minutes of Python, roughly four days a week.
+• Every fourth weekend: keep it light or take it off. Months 4 and 5 are dense, and a rest weekend costs less than quitting in Month 5.
+If time runs short, protect things in this order: 1) Saturday main topic, 2) SCL code lab, 3) weekday Python.
+If you have more time, extra hours speed up reading, simulation and portfolio building. They do not speed up commissioning, loop checks or FAT/SAT work, which depend on what projects Cedas actually has. Use spare time on the capstone rather than skipping ahead.
+One habit that costs no study time: whenever you work on a Cedas project, spend a few minutes opening the electrical drawing for the circuit you are programming and find your I/O points on the PLC pages. About 30 minutes a week, starting now. It keeps Month 3 from starting at zero.
+3. Roadmap at a glance
+Month
+Main topic (Saturday)
+Code lab (Sunday)
+Python (weekdays)
+Deliverable
+1 · Dec 2026
+SCL foundations
+Own your Python project
+Functions, modules, errors, file I/O
+Motor FB in SCL, tested in PLCSIM
+2 · Jan 2027
+Process control and alarms
+SCL function blocks, state machines
+Virtual environments, Git
+Alarm rationalization sheet
+3 · Feb 2027
+Electrical drawings (reading only)
+SCL motor FB matching a real circuit
+Refactor your Modbus logger
+Annotated drawing, I/O list, 3 fault traces
+4 · Mar 2027
+Instrumentation and loops
+SCL sequencer
+pytest
+Loop-check sheet, annotated P&ID
+5 · Apr 2027
+Safety and SIS foundations
+SCL style and interlock structure
+pandas basics
+Cause-and-effect matrix, one SISTEMA calculation
+6 · May 2027
+Networks and commissioning
+SCL scan-time traps
+Alarm-log analyzer
+Commissioning checklist, network notes
+7 · Jun 2027
+DCS concepts and capstone
+Capstone logic in SCL
+README and polish
+Capstone project pack
+Timing note: your plan was to apply to the Gulf after 12 to 18 months of India experience. This roadmap ends in June 2027, before that window opens, so the capstone will be ready when applications start.
+4. Month by month
+Month 1 (December 2026): SCL foundations and owning your Python project
+Goal: write clean SCL from a blank page and fully understand the Python project you showed in interviews.
+• Weekend 1. Saturday: SCL syntax, data types, operators, IF and CASE; set up an S7-1200 project in TIA Portal with PLCSIM. Sunday: rewrite one ladder snippet (start/stop latch with overload fault) in SCL. Code lab: read your Python project line by line and write a one-line comment on anything you cannot explain.
+• Weekend 2. Saturday: loops (FOR, WHILE, REPEAT), arrays, and why long loops are dangerous in a cyclic scan. Sunday: rewrite two more snippets (a timer-based one and a counter-based one). Code lab: fill the gaps your comments revealed, starting with functions and modules.
+• Weekend 3. Saturday: function blocks and instance DBs, with IN, OUT, IN_OUT, STAT and TEMP sections. Sunday: build a motor FB with fault handling. Code lab: error handling and file I/O.
+• Weekend 4. Saturday: PLC data types (UDTs) and STRUCT, used inside your FB. Sunday: review the month and rest if you need to.
+Deliverable: a motor FB in SCL using a UDT, tested in PLCSIM, on GitHub with a README. Plus your annotated Python project.
+Done when: you can explain how a long loop affects scan time and write an FB without copying one.
+Month 2 (January 2027): Process control and alarms
+Goal: understand how real process loops and alarm systems are designed, and apply it to your own HMI work.
+• Weekend 1. Saturday: PID concepts (P, I, D roles, manual and auto, bumpless transfer, anti-windup) and basic tuning in PLCSIM with PID_Compact on a simulated tank. Sunday: SCL scaling function and a first version of an alarm FB. Code lab: virtual environments and Git basics.
+• Weekend 2. Saturday: cascade, ratio and split-range control (concepts and where each is used). Sunday: SCL CASE state machine, for example pump duty/standby. Code lab: keep reading your Python project, now using Git.
+• Weekend 3. Saturday: alarm management basics (ISA-18.2): philosophy, priorities, flooding, chattering, deadband and delay. Sunday: improve the alarm FB with deadband, on-delay and acknowledge.
+• Weekend 4. Saturday: HMI design principles (ISA-101): muted colors, color for abnormal conditions, screen hierarchy. Sunday: review and rest if needed.
+Deliverable: an alarm rationalization sheet for one HMI you built (tag, setpoint, priority, consequence, operator action).
+Done when: you can explain why every alarm on that sheet exists and what the operator should do.
+Month 3 (February 2027): Electrical drawings (reading only)
+Goal: read real drawings fluently. You do not need to draw or design them; your colleagues handle EPLAN.
+• Weekend 1. Saturday: drawing structure (title page, index, page layout), symbols, power circuit versus control circuit, cross-references. Sunday: trace one real circuit on a printout or PDF: pushbutton to contactor coil to feedback contact.
+• Weekend 2. Saturday: PLC I/O pages, terminal and wire numbering, sink/source (NPN/PNP) wiring. Sunday: build an I/O list from a real drawing (tag, description, type, terminal, PLC address).
+• Weekend 3. Saturday: ask your EPLAN colleagues for an hour on navigation: device tags, cross-references and the navigator view. Sunday: fault-tracing scenarios with a colleague ("motor won't start, here is the drawing"); trace each without help.
+• Weekend 4. Saturday: redlines and as-built discipline: marking differences found on site for someone else to update. Sunday: review and rest if needed.
+Code lab: write an SCL motor FB that matches a real circuit, including feedback-fault logic. Python: refactor your Modbus logger into modules with logging and a config file.
+Deliverable: one annotated drawing, an I/O list, and three written fault traces.
+Done when: you can trace a start command from the HMI through the PLC output to the contactor and back through the feedback contact on a real drawing.
+Month 4 (March 2027): Instrumentation and loops
+Goal: understand the field instruments behind your PLC tags.
+• Weekend 1. Saturday: P&ID reading (ISA symbols, tag naming, line types). Sunday: annotate a sample P&ID, listing every instrument and control loop.
+• Weekend 2. Saturday: 4 to 20 mA, HART, and transmitter types (pressure, level, flow, RTD and thermocouple). Sunday: build a scaling and diagnostics block in SCL for a 4 to 20 mA input, including wire-break detection.
+• Weekend 3. Saturday: control valves (air-to-open and air-to-close, fail positions, positioners) and loop diagrams. Sunday: write a loop-check procedure for one loop.
+• Weekend 4. Saturday: month-4 checkpoint (see section 8). Sunday: rest or catch up.
+Code lab: SCL sequencer (fill, heat, hold, drain). Python: add tests with pytest.
+Deliverable: a loop-check sheet you actually use on a project, plus an annotated P&ID.
+Done when: you can walk a loop from field transmitter to PLC tag to HMI value to control valve and say what each failure would look like.
+Month 5 (April 2027): Safety and SIS foundations
+Goal: know what safety systems are, how they differ from control systems, and how safety requirements are documented.
+• Weekend 1. Saturday: functional safety concepts: IEC 61511 lifecycle, SIL, and why a safety system is kept separate from the control system. Sunday: write a half-page summary in your own words.
+• Weekend 2. Saturday: cause-and-effect matrices and ESD versus normal control. Sunday: build a C&E matrix for a sample process (tank with high level, high temperature, low flow).
+• Weekend 3. Saturday: machine safety: ISO 13849 and performance levels, E-stop categories, safety relays, light curtains, door interlocks. Sunday: run one calculation in the free SISTEMA tool.
+• Weekend 4. Saturday: recognize safety PLCs (Siemens F-CPU, GuardLogix) and know that you do not modify safety code without authorization. Sunday: review and rest if needed.
+Code lab: SCL style: naming rules, comments, interlock structure, indirect addressing. Python: pandas basics.
+Deliverable: C&E matrix and one SISTEMA calculation.
+Done when: you can explain the difference between a control interlock and a safety function to someone non-technical.
+Month 6 (May 2027): Networks and commissioning
+Goal: diagnose network faults and commission with discipline.
+• Weekend 1. Saturday: Wireshark on PROFINET (DCP discovery and cyclic frames). Sunday: capture and identify frames on your simulated setup.
+• Weekend 2. Saturday: EtherNet/IP and Modbus captures; managed switches, VLAN basics, IP planning. Sunday: write a one-page network note for a sample plant.
+• Weekend 3. Saturday: VFD basics through Startdrive simulation: control word, status word, ramps, faults. Sunday: build a VFD command and status interface in SCL.
+• Weekend 4. Saturday: FAT and SAT checklists, I/O checks, backups before every change, change logs, photographing everything, punch lists. Sunday: write your personal commissioning checklist from your own on-site notes.
+Code lab: SCL scan-time traps. Python: alarm-log analyzer on simulated process data.
+Deliverable: your commissioning checklist and network notes.
+Done when: you can open a capture, say which device is talking to which, and spot a missing or misconfigured device.
+Month 7 (June 2027): DCS concepts and capstone
+Goal: connect everything into one project and understand how DCS differs from PLC/SCADA.
+• Weekends 1 and 2. DCS architecture: controllers, redundancy, remote I/O, historian, engineering and operator stations; ISA-88 batch basics. Pick one platform (PCS 7, DeltaV, 800xA or Experion) and read vendor documentation. Ask a contact already working in the Gulf which platform their projects use.
+• Weekends 3 and 4. Capstone build and write-up (specification below).
+Capstone: process unit project pack
+A small process unit (tank with heating and a circulation pump):
+• P&ID and control narrative
+• I/O list and cause-and-effect matrix
+• Alarm list following ISA-18.2 principles
+• SCL function blocks (motor, valve, alarm, sequencer), tested in PLCSIM
+• HMI built to ISA-101 principles
+• FAT checklist
+• Optional Python historian and alarm analyzer
+Put it on GitHub with a README and a short screen recording. This is what you walk through in an interview.
+5. SCL track in one place
+Why it ranks above Python: control job descriptions list ladder, FBD and ST together, and it is how you write clean reusable logic at work. It also transfers to Rockwell Structured Text and CODESYS.
+Progression:
+1.  Syntax, types, IF and CASE
+2.  Loops and arrays (with scan-time awareness)
+3.  Function blocks with instance DBs
+4.  UDTs and STRUCT
+5.  State machines and sequencers
+6.  Scaling, alarm and motor FBs
+7.  Style rules and indirect addressing
+8.  Capstone logic
+Tips:
+• Write in TIA Portal and test in PLCSIM. Siemens' SCL programming manual for S7-1200/1500 (free from Siemens Industry Support) is the best reference.
+• Use SCL for math, loops, sequences and state machines. Use ladder where technicians need to read logic live. Knowing which to choose is an interview answer in itself.
+• The classic mistake: a long FOR or WHILE loop inside a cyclic scan that blows your scan time.
+6. Python track in one place
+Python is a differentiator, not a hiring gate for Gulf DCS roles, so it gets the weekday habit and a smaller share of weekend time.
+The fix is owning the one project you already have, not building new ones:
+1.  Read your Modbus, OPC-UA, SQLite and Streamlit project line by line; comment anything you cannot explain.
+2.  Learn the gaps (usually error handling, functions, and how SQLite and Streamlit connect).
+3.  Refactor: split into modules, add logging, a config file and a README, then add a few tests.
+4.  Rebuild one small part from scratch without looking. If you can, it is yours.
+Being able to explain every line on your GitHub is worth more in an interview than a bigger project you half understand. Later optional step: pycomm3 for reading Rockwell tags from Python.
+7. Resources
+All free or low-cost, all laptop-friendly:
+• TIA Portal with PLCSIM and Startdrive for SCL, drives and simulation.
+• Studio 5000 Logix Emulate if you need Rockwell practice for Cedas projects.
+• Wireshark for PROFINET, EtherNet/IP and Modbus captures.
+• QElectroTech (free) for at most one small practice circuit; the goal is reading, not drawing.
+• SISTEMA (free, from IFA) for ISO 13849 calculations.
+• Siemens SCL programming manual for S7-1200/1500, and TIA Portal's built-in help.
+• Vendor manuals for drives (fault code tables and quick-start guides are excellent learning material).
+• Python: the official tutorial, plus pytest and pandas documentation.
+• Your own colleagues: EPLAN walkthroughs, real drawings, loop checks and FAT documents from live projects are worth more than any course.
+8. Checkpoints
+• End of Month 4 (March 2027). Review honestly: What exposure is Cedas giving you (loop checks, FAT, site work)? Are you keeping to the weekend rhythm? Adjust the remaining months before they start, not after.
+• End of Month 7 (June 2027). Capstone done? Update your resume and GitHub. Start preparing for Gulf applications as your India experience approaches 12 months.
+• Month 12 review (late 2027). Revisit the robotics question using the criteria in section 1.
+9. Parked for now
+• Industrial robotics (ABB, KUKA, Fanuc) and machine vision. ABB RobotStudio and RoboDK both offer free trials if you want to try them later. Reopen if Cedas starts robot work or a robotics employer shows interest.
+• Servo and motion control. Only if your projects start using servos.
+• FBD beyond recognition. SCL and ladder come first.
+• EtherCAT. Only if you encounter Beckhoff or EtherCAT servos.
+• Legacy PLCs (MicroLogix, SLC 500, PLC-5), Micro800, ControlNet and DeviceNet. Recognize them; do not study them.
+• DCS software hands-on. Not available for free; learn concepts now and platform detail on the job.
+10. Burnout rules
+• Do not skip two weekends in a row.
+• Rest weekends are part of the plan, not failures.
+• A topic you understood shallowly this month will be tested again next month; do not re-study everything, just do the Saturday recap.
+• If a month gets away from you, drop its extras (code lab or Python), not the main topic.
+• Keep a one-line log each weekend: what you did, what broke, what you still do not understand.
+11. Interview talking points you will have by the end
+• A capstone you can walk through in three minutes: the process, the logic structure in SCL, the alarm philosophy, and what you tested.
+• A real answer on ladder versus SCL.
+• Experience reading drawings, building I/O lists and tracing faults.
+• Alarm and HMI design knowledge beyond "I built screens".
+• Safety awareness (control versus safety functions, C&E matrices, SIL concepts).
+• A Python project you can explain line by line.
+• An honest statement about DCS: concepts learned, platform detail to be picked up on the job.
