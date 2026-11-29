@@ -1,122 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Study Hub</title>
-<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background-color:#0d1114;background-image:linear-gradient(rgba(128,150,170,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(128,150,170,.045) 1px,transparent 1px);background-size:24px 24px;color:#d5dce2;font:15px/1.5 "Segoe UI",Arial,sans-serif}body.checking .gate{visibility:hidden}.gate{width:100%;max-width:360px;padding:26px 24px;border:1px solid #364049;border-left:3px solid #4ea1ff;border-radius:4px;background:#141a1f}.mark{display:grid;width:30px;height:30px;place-items:center;margin-bottom:14px;border:1px solid #364049;border-radius:2px;color:#4ea1ff;font:600 .75rem/1 Consolas,monospace}h1{margin:0 0 4px;color:#f0f3f6;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase}p{margin:0 0 18px;color:#8a96a2;font-size:.88rem}input[type=password]{width:100%;padding:10px 12px;border:1px solid #364049;border-radius:4px;background:#0a0d10;color:#d5dce2;font:inherit}input[type=password]:focus{outline:2px solid #4ea1ff;outline-offset:1px}.remember{display:flex;gap:8px;align-items:center;margin:12px 0 16px;color:#8a96a2;font-size:.85rem}button{width:100%;padding:10px;border:1px solid rgba(78,161,255,.55);border-radius:4px;background:rgba(78,161,255,.12);color:#dcebff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6;cursor:default}.msg{min-height:1.4em;margin-top:12px;color:#ff5d5d;font:.84rem/1.4 Consolas,monospace}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1114" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <title>Career Roadmap 2025 · Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css" />
 </head>
-<body class="checking">
-<form class="gate" id="gateForm" autocomplete="off">
-<div class="mark" aria-hidden="true">SH</div>
-<h1>Study Hub</h1>
-<p>This site is private. Enter the password to continue.</p>
-<label for="gatePassword" style="position:absolute;left:-9999px">Password</label>
-<input type="password" id="gatePassword" placeholder="Password" autocomplete="current-password" />
-<label class="remember"><input type="checkbox" id="gateRemember" checked /> Remember on this device</label>
-<button type="submit" id="gateButton">Unlock</button>
-<div class="msg" id="gateMessage" role="alert"></div>
-</form>
-<script id="studyhub-payload" type="application/json">{"v":1,"salt":"IpQKvgyUqUeKsGOspKnNPg==","iter":600000,"iv":"W56/qJdV0Br9N+Ol","ct":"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"}</script>
-<script>(function gateMain() {
-      var STORE = 'studyhub_unlock_v1';
-      var payload = JSON.parse(document.getElementById('studyhub-payload').textContent);
-      var form = document.getElementById('gateForm');
-      var input = document.getElementById('gatePassword');
-      var remember = document.getElementById('gateRemember');
-      var message = document.getElementById('gateMessage');
-      var button = document.getElementById('gateButton');
-
-      function fromBase64(text) {
-        var binary = atob(text);
-        var bytes = new Uint8Array(binary.length);
-        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-        return bytes;
-      }
-      function toBase64(bytes) {
-        var binary = '';
-        for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-        return btoa(binary);
-      }
-      function readStored() {
-        var raw = null;
-        try { raw = localStorage.getItem(STORE) || sessionStorage.getItem(STORE); } catch (e) { raw = null; }
-        try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
-      }
-      function forget() {
-        try { localStorage.removeItem(STORE); } catch (e) {}
-        try { sessionStorage.removeItem(STORE); } catch (e) {}
-      }
-      function decrypt(key) {
-        return crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: fromBase64(payload.iv) }, key, fromBase64(payload.ct)
-        ).then(function (plain) { return new TextDecoder().decode(plain); });
-      }
-      // Replace the whole document with the decrypted page. Must wait until the gate page has
-      // finished loading: calling document.open() while it is still parsing inserts the page
-      // into the gate instead of replacing it (keeping the gate's styles, losing the page's <head>).
-      function render(html) {
-        function swap() {
-          document.open();
-          document.write(html);
-          document.close();
+<body class="plan-page">
+  <noscript>This page needs JavaScript to show the plan.</noscript>
+  <script>
+    // Plan content. The page layout and behaviour come from plan.js.
+    window.PLAN = {
+      "key": "interactive_roadmap_presentation_v1",
+      "sheetNo": "SH-900",
+      "name": "Career roadmap 2025",
+      "title": "Career Roadmap 2025",
+      "rev": "V1",
+      "unit": "Phase",
+      "readOnly": true,
+      "dateLabel": "Status",
+      "dateValue": "Superseded",
+      "lead": "The original job-hunt roadmap: build the base, build a portfolio and apply, land the role, then move from India to the Gulf. Kept for reference; Study Plan V2 replaces it.",
+      "archivedNote": "Archived · superseded by Study Plan V2 · dates are from the original 2025 plan",
+      "notes": [
+        {
+          "title": "Why it is archived",
+          "text": "The role was landed, so this plan has done its job. Phase 4 ideas carry into V2 and V3."
+        },
+        {
+          "title": "AI prompts",
+          "text": "Each card has the prompt that was used to research it. Open one and copy it to reuse."
         }
-        if (document.readyState === 'complete') setTimeout(swap, 0);
-        else window.addEventListener('load', function () { setTimeout(swap, 0); }, { once: true });
-      }
-      function showForm() {
-        document.body.classList.remove('checking');
-        input.focus();
-      }
-
-      if (!window.crypto || !crypto.subtle) {
-        document.body.classList.remove('checking');
-        message.textContent = 'This browser cannot unlock the page (needs HTTPS and a modern browser).';
-        button.disabled = true;
-        return;
-      }
-
-      var stored = readStored();
-      if (stored && stored.salt === payload.salt && stored.key) {
-        crypto.subtle.importKey('raw', fromBase64(stored.key), 'AES-GCM', false, ['decrypt'])
-          .then(decrypt)
-          .then(render)
-          .catch(function () { forget(); showForm(); });
-      } else {
-        showForm();
-      }
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (!input.value) return;
-        button.disabled = true;
-        message.textContent = 'Unlocking…';
-        var derivedKey;
-        crypto.subtle.importKey('raw', new TextEncoder().encode(input.value), 'PBKDF2', false, ['deriveKey'])
-          .then(function (base) {
-            return crypto.subtle.deriveKey(
-              { name: 'PBKDF2', salt: fromBase64(payload.salt), iterations: payload.iter, hash: 'SHA-256' },
-              base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']
-            );
-          })
-          .then(function (key) { derivedKey = key; return decrypt(key); })
-          .then(function (html) {
-            return crypto.subtle.exportKey('raw', derivedKey).then(function (raw) {
-              var record = JSON.stringify({ salt: payload.salt, key: toBase64(new Uint8Array(raw)) });
-              try {
-                forget();
-                (remember.checked ? localStorage : sessionStorage).setItem(STORE, record);
-              } catch (e) {}
-              render(html);
-            });
-          })
-          .catch(function () {
-            button.disabled = false;
-            message.textContent = 'Wrong password.';
-            input.select();
-          });
-      });
-    })();</script>
+      ],
+      "sheets": [
+        {
+          "id": "1",
+          "kicker": "Phase 1",
+          "title": "Foundation sprint — build the base",
+          "dates": "Apr 1 – Apr 30",
+          "groups": [
+            {
+              "name": "Skills to build",
+              "tasks": [
+                {
+                  "id": "r1-1-1",
+                  "tag": "Software",
+                  "title": "TIA Portal V17",
+                  "desc": "Install free trial. Learn ladder logic, function blocks, basic I/O. Siemens has free YouTube courses — start with S7-1200.",
+                  "prompt": "Give me a detailed learning plan for TIA Portal V17 for a mechatronics student with no prior PLC software experience"
+                },
+                {
+                  "id": "r1-1-2",
+                  "tag": "Scripting",
+                  "title": "Python for automation",
+                  "desc": "Focus on serial comms, data logging, and SCADA-relevant scripting.",
+                  "prompt": "Give me a week-by-week Python for automation learning plan — focusing on data logging, serial comms, and basic SCADA-relevant scripting"
+                },
+                {
+                  "id": "r1-1-3",
+                  "tag": "Theory",
+                  "title": "ISA standards basics",
+                  "desc": "ISA-88 and ISA-95 fundamentals — important interview theory.",
+                  "prompt": "Explain ISA-88 and ISA-95 standards simply for a fresher mechatronics engineer entering industrial automation"
+                },
+                {
+                  "id": "r1-1-4",
+                  "tag": "Simulator",
+                  "title": "Factory I/O setup",
+                  "desc": "Set up a simulation environment for PLC practice without hardware.",
+                  "prompt": "How do I set up a free PLC simulation environment using Factory IO with TIA Portal? Step by step for a beginner."
+                }
+              ]
+            }
+          ],
+          "milestone": {
+            "label": "Month-end goal",
+            "text": "TIA Portal installed, first ladder logic program running in simulation. Resume updated with skills section."
+          }
+        },
+        {
+          "id": "2",
+          "kicker": "Phase 2",
+          "title": "Build portfolio + start applying",
+          "dates": "May 1 – Jun 30",
+          "groups": [
+            {
+              "name": "Two projects to build",
+              "tasks": [
+                {
+                  "id": "r2-1-1",
+                  "tag": "Project 1",
+                  "title": "Conveyor sorting system",
+                  "desc": "PLC logic in TIA Portal + Factory I/O simulation with HMI, alarms, and documentation.",
+                  "prompt": "Give me a full project spec for a PLC-based conveyor sorting system simulated in Factory IO + TIA Portal — what logic to write, what to document, how to present it on a resume"
+                },
+                {
+                  "id": "r2-1-2",
+                  "tag": "Project 2",
+                  "title": "Python sensor logger + dashboard",
+                  "desc": "Simulated sensor data, CSV logging, and a dashboard to show software-hardware bridge skills.",
+                  "prompt": "Give me a project spec for a Python-based sensor data logger with a simple dashboard — relevant for industrial automation roles, buildable without hardware using simulated data"
+                }
+              ]
+            },
+            {
+              "name": "Job hunt starts",
+              "tasks": [
+                {
+                  "id": "r2-2-1",
+                  "tag": "Targets",
+                  "title": "South India companies",
+                  "desc": "Target Siemens India, ABB, Honeywell, Yokogawa, L&T, Rockwell, and local system integrators.",
+                  "prompt": "List the best automation and EPC companies to target for freshers in South India — especially Coimbatore, Chennai, Hyderabad, Kochi belt. Include company names, what they do, and how to apply."
+                },
+                {
+                  "id": "r2-2-2",
+                  "tag": "Profile",
+                  "title": "LinkedIn profile overhaul",
+                  "desc": "Position yourself clearly for industrial automation roles in India and Gulf.",
+                  "prompt": "Help me write a strong LinkedIn profile for a mechatronics fresher targeting industrial automation roles in India and Gulf — what to include in headline, about section, and skills"
+                },
+                {
+                  "id": "r2-2-3",
+                  "tag": "Outreach",
+                  "title": "Cold outreach + Naukri",
+                  "desc": "Apply daily and send targeted outreach messages to hiring managers.",
+                  "prompt": "Help me write a cold outreach message on LinkedIn to a hiring manager at an automation company in South India as a final-year mechatronics fresher"
+                }
+              ]
+            }
+          ],
+          "milestone": {
+            "label": "Month-end goal",
+            "text": "2 portfolio projects live on GitHub. 30+ job applications sent. At least 2 interviews booked."
+          }
+        },
+        {
+          "id": "3",
+          "kicker": "Phase 3",
+          "title": "Interview prep + cert + land the role",
+          "dates": "Jul 1 – Sep 30",
+          "groups": [
+            {
+              "name": "",
+              "tasks": [
+                {
+                  "id": "r3-1-1",
+                  "tag": "Prep",
+                  "title": "Technical interview bank",
+                  "desc": "Master PLC, SCADA, VFD, P&ID, PID tuning, and instrumentation questions.",
+                  "prompt": "Give me the top 30 technical interview questions for an entry-level automation engineer role in India — covering PLC, SCADA, VFD, instrumentation, and control theory basics"
+                },
+                {
+                  "id": "r3-1-2",
+                  "tag": "Certification",
+                  "title": "ISA CCST (Level 1)",
+                  "desc": "A globally recognized certification relevant for Gulf-focused automation careers.",
+                  "prompt": "Tell me about the ISA CCST Level 1 certification — eligibility, cost, syllabus, how to prepare, and whether it is worth it for a fresher in India targeting Gulf jobs"
+                },
+                {
+                  "id": "r3-1-3",
+                  "tag": "Domain",
+                  "title": "P&ID reading",
+                  "desc": "Learn instrument symbols, loops, valves, and process diagrams from scratch.",
+                  "prompt": "How do I read a P&ID (Piping and Instrumentation Diagram) — explain from scratch for a fresher engineer with a mechatronics background"
+                },
+                {
+                  "id": "r3-1-4",
+                  "tag": "Interview",
+                  "title": "Story + HR prep",
+                  "desc": "Build a strong tell-me-about-yourself answer that links mechatronics, projects, and career goals.",
+                  "prompt": "Help me prepare a strong answer to the question: tell me about yourself — for an entry-level automation engineer interview, with mechatronics background and projects in PLC and Python"
+                }
+              ]
+            }
+          ],
+          "milestone": {
+            "label": "Target",
+            "text": "Offer letter in hand by Sep 30. India role: ₹3–5 LPA at automation firm, EPC contractor, or system integrator."
+          }
+        },
+        {
+          "id": "4",
+          "kicker": "Phase 4",
+          "title": "India work → Gulf transition",
+          "dates": "Oct 2025 – Dec 2026+",
+          "groups": [
+            {
+              "name": "",
+              "tasks": [
+                {
+                  "id": "r4-1-1",
+                  "tag": "In-role",
+                  "title": "Build Gulf-ready experience",
+                  "desc": "Seek site work, commissioning, FAT/SAT exposure, and sector-relevant projects.",
+                  "prompt": "What experience should I focus on building in my first year as an automation engineer in India to make myself competitive for Gulf oil and gas or desalination jobs?"
+                },
+                {
+                  "id": "r4-1-2",
+                  "tag": "Gulf prep",
+                  "title": "UAE / Saudi / Qatar targeting",
+                  "desc": "Compare target countries, companies, and realistic transition timing.",
+                  "prompt": "Which Gulf countries and companies are best for an automation engineer with 1-2 years India experience targeting oil and gas or desalination? UAE vs Saudi vs Qatar comparison."
+                },
+                {
+                  "id": "r4-1-3",
+                  "tag": "Year 2 certs",
+                  "title": "Stack more credentials",
+                  "desc": "Plan certifications in a practical order to maximize Gulf job prospects.",
+                  "prompt": "What certifications should I get between Year 1 and Year 2 as an automation engineer to maximise my Gulf job prospects — give me a priority order"
+                },
+                {
+                  "id": "r4-1-4",
+                  "tag": "Masters plan",
+                  "title": "Save for self-funded Masters",
+                  "desc": "Estimate Gulf salary and a realistic path to saving for a Germany Masters.",
+                  "prompt": "How much can an automation engineer with 2-3 years experience earn in UAE or Saudi Arabia — and how quickly can you realistically save enough to self-fund a Masters in Germany?"
+                }
+              ]
+            }
+          ],
+          "milestone": {
+            "label": "Long-term target",
+            "text": "Gulf offer by mid-2027 → Masters (Germany) 2029–2030 → Leadership track. Fully self-funded, strong SOP, 3 years real experience."
+          }
+        }
+      ]
+    };
+  </script>
+  <script src="plan.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

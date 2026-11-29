@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Study Hub icon: a closed normally-open contact (task done) on a dark drawing-sheet tile. -->
+  <rect width="512" height="512" rx="96" fill="#0d1114"/>
+  <rect x="56" y="56" width="400" height="400" rx="24" fill="none" stroke="#364049" stroke-width="12"/>
+  <rect x="226" y="186" width="60" height="140" fill="#3ccf7a" fill-opacity="0.45"/>
+  <path d="M96 256H206M306 256H416M216 166V346M296 166V346" fill="none" stroke="#3ccf7a" stroke-width="28" stroke-linecap="square"/>
+</svg>
