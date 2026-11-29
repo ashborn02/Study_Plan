@@ -1,9 +1,12 @@
-// Study Hub plan template: renders a plan page from window.PLAN (used by TIA, Python and the roadmap).
+// Study Hub plan template: renders a plan page from window.PLAN (used by V3, TIA, Python and the roadmap).
 // Progress is stored in localStorage under PLAN.key as { tasks: {id: bool}, weekNotes: {sheetId: text} },
 // the same format the earlier versions of these pages used, so saved progress carries over.
+// Sheets marked { info: true } are read-only reference sheets: shown after the work sheets, not on the ladder.
 (function () {
   const PLAN = window.PLAN;
-  const sheets = PLAN.sheets;
+  const work = PLAN.sheets.filter((s) => !s.info);
+  const refs = PLAN.sheets.filter((s) => s.info);
+  const sheets = work.concat(refs);
   const tracking = !PLAN.readOnly;
   const unit = PLAN.unit || 'Week';
 
@@ -18,6 +21,7 @@
 
   const navLinks = [
     ['index.html', 'Home'],
+    ['study_plan_v3_process_automation.html', 'V3'],
     ['study_plan_v2_interactive_slides.html', 'V2'],
     ['tia_portal_8week_study_plan_slides.html', 'TIA'],
     ['python_automation_6week_study_plan_slides.html', 'Python']
@@ -91,7 +95,7 @@
     });
   }
 
-  const ladder = sheets.map((sheet, i) => `
+  const ladder = work.map((sheet, i) => `
     <button class="rung" type="button" data-go-slide="${i + 1}" data-rung="${esc(sheet.id)}" aria-label="Open ${unit} ${esc(sheet.id)}: ${esc(sheet.title)}">
       <span class="rung-no">R${pad2(i + 1)}</span>
       <span class="rung-label"><strong>${unit} ${esc(sheet.id)} · ${esc(sheet.title)}</strong><span>${esc(sheet.dates || sheet.effort || '')}</span></span>
@@ -119,7 +123,7 @@
             </div>
           </div>` : `
           <div class="meter">
-            <div class="meter-row"><span class="meter-value">${sheets.length}</span><span class="meter-sub">phases · archived</span></div>
+            <div class="meter-row"><span class="meter-value">${work.length}</span><span class="meter-sub">phases · archived</span></div>
           </div>`}
         </div>
 
@@ -127,10 +131,22 @@
           <section>
             <div class="block-title">
               <h2>${unit} ladder</h2>
-              <span class="kicker">${sheets.length} rungs</span>
+              <span class="kicker">${work.length} rungs</span>
             </div>
             <div class="ladder">${ladder}</div>
             <div class="start-row"><button class="btn is-primary" type="button" data-go-slide="1">Start ${unit} 1 →</button></div>
+            ${refs.length ? `
+            <div class="block-title" style="margin-top:24px">
+              <h2>Reference sheets</h2>
+              <span class="kicker">${refs.length} sheets</span>
+            </div>
+            <div class="ref-list">${refs.map((sheet, j) => `
+              <button class="ref-link" type="button" data-go-slide="${work.length + j + 1}">
+                <span class="ref-no">${pad2(work.length + j + 2)}</span>
+                <span class="ref-title">${esc(sheet.title)}</span>
+                <span class="ref-arrow" aria-hidden="true">→</span>
+              </button>`).join('')}
+            </div>` : ''}
           </section>
 
           <section>
@@ -169,7 +185,38 @@
       </article>`;
   }
 
+  // Reference sheet: headed sections of text, bullet lists and tables; nothing to tick.
+  function renderInfo(sheet, i) {
+    const sections = sheet.sections.map((section) => {
+      let body = '';
+      if (section.text) body += `<p class="info-text">${esc(section.text)}</p>`;
+      if (section.items) {
+        const tag = section.ordered ? 'ol' : 'ul';
+        body += `<${tag} class="info-list">${section.items.map((item) => `<li>${esc(item)}</li>`).join('')}</${tag}>`;
+      }
+      if (section.rows) {
+        body += `<table class="spec info-table">${section.head ? `<tr class="spec-head">${section.head.map((h) => `<td>${esc(h)}</td>`).join('')}</tr>` : ''}${section.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</table>`;
+      }
+      return `<section class="info-section${section.due ? ' is-due' : ''}">${section.heading ? `<h3>${esc(section.heading)}</h3>` : ''}${body}</section>`;
+    }).join('');
+
+    return `
+      <section class="slide info-slide" data-sheet="${esc(sheet.id)}" aria-label="Reference: ${esc(sheet.title)}" aria-hidden="true">
+        <div class="shell">
+          <header class="phase-head">
+            <div>
+              <span class="kicker">Sheet ${pad2(i + 2)} · Reference</span>
+              <h2>${esc(sheet.title)}</h2>
+              ${sheet.kicker ? `<p class="phase-goal">${esc(sheet.kicker)}</p>` : ''}
+            </div>
+          </header>
+          <div class="info-body">${sections}</div>
+        </div>
+      </section>`;
+  }
+
   function renderSheet(sheet, i) {
+    if (sheet.info) return renderInfo(sheet, i);
     const total = tasksOf(sheet).length;
     const groups = groupsOf(sheet).map((group, gi) => `
       <section class="track-group" data-track-id="${esc(sheet.id)}-${gi + 1}">
@@ -189,6 +236,7 @@
     const meta = [];
     if (sheet.dates) meta.push(`<div class="phase-meta-row"><span>Dates</span><b>${esc(sheet.dates)}</b></div>`);
     if (sheet.effort) meta.push(`<div class="phase-meta-row"><span>Effort</span><b>${esc(sheet.effort)}</b></div>`);
+    (sheet.meta || []).forEach(([label, value]) => meta.push(`<div class="phase-meta-row"><span>${esc(label)}</span><b>${esc(value)}</b></div>`));
     if (tracking) {
       meta.push(`<div class="phase-meta-row"><span>Done</span><b class="sheet-count">0/${total}</b></div>`);
       meta.push(`<div class="bar phase-progress" role="progressbar" aria-label="${unit} ${esc(sheet.id)} progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill"></div></div>`);
@@ -199,7 +247,7 @@
         <div class="shell">
           <header class="phase-head">
             <div>
-              <span class="kicker">Sheet ${pad2(i + 2)} · ${unit} ${esc(sheet.id)} of ${sheets.length}</span>
+              <span class="kicker">Sheet ${pad2(i + 2)} · ${unit} ${esc(sheet.id)} of ${work.length}</span>
               <h2>${esc(sheet.title)}</h2>
               ${/^phase \d+$/i.test(sheet.kicker || '') ? '' : `<p class="phase-goal">${esc(sheet.kicker)}</p>`}
             </div>
@@ -375,7 +423,9 @@
     document.getElementById('slideCounter').textContent = `${pad2(current + 1)} / ${pad2(slides.length)}`;
     document.getElementById('sheetTitle').textContent = current === 0
       ? `${PLAN.name} · Overview`
-      : `${unit} ${sheets[current - 1].id} · ${sheets[current - 1].title}`;
+      : sheets[current - 1].info
+        ? `Reference · ${sheets[current - 1].title}`
+        : `${unit} ${sheets[current - 1].id} · ${sheets[current - 1].title}`;
   }
 
   // ---------- Events ----------

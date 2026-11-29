@@ -819,3 +819,66 @@ body.plan-page { overflow: hidden; }
   color: var(--muted);
   font: 0.8rem/1.5 var(--font-mono);
 }
+/* ---------- Reference sheets (read-only text sheets inside a plan) ---------- */
+
+.ref-list { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+
+.ref-link {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ref-link:first-child { border-top: 0; }
+.ref-link:hover { background: var(--panel-2); }
+.ref-link:hover .ref-arrow { color: var(--run); }
+.ref-no { color: var(--faint); font: 500 0.74rem/1 var(--font-mono); }
+.ref-title { font: 600 0.92rem/1.35 var(--font-cond); }
+.ref-arrow { color: var(--faint); }
+
+.info-body { display: grid; gap: 14px; margin-top: 20px; }
+
+.info-section {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.info-section.is-due { border-left-color: var(--due); }
+.info-section.is-due h3 { color: var(--due); }
+
+.info-section h3 { margin-bottom: 8px; font-size: 1rem; letter-spacing: 0.04em; }
+.info-text { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+.info-text + .info-list, .info-text + .info-table { margin-top: 8px; }
+
+.info-list { margin: 0; padding-left: 20px; color: var(--text); font-size: 0.9rem; line-height: 1.6; }
+.info-list li + li { margin-top: 5px; }
+.info-list li::marker { color: var(--faint); font-family: var(--font-mono); }
+
+.info-table td:last-child { text-align: left; white-space: normal; }
+.info-table td { vertical-align: top; }
+.spec-head td { background: var(--inset); color: var(--faint); font: 500 0.68rem/1.3 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+
+@media (max-width: 640px) {
+  .info-table, .info-table tbody, .info-table tr, .info-table td { display: block; }
+  .info-table .spec-head { display: none; }
+  .info-table tr { border-top: 1px solid var(--line); }
+  .info-table td { border-top: 0; padding: 4px 10px; }
+  .info-table td:first-child { padding-top: 9px; color: var(--text-strong); font-weight: 600; }
+  .info-table td:last-child { padding-bottom: 9px; }
+}
+.info-table td:last-child { color: var(--text); font-family: var(--font-sans); }
+.info-table td:first-child { width: 34%; color: var(--muted); font: 500 0.8rem/1.5 var(--font-mono); }
+@media (max-width: 640px) { .info-table td:first-child { width: auto; } }
