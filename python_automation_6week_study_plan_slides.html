@@ -1,300 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1114" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="apple-mobile-web-app-title" content="Study Hub" />
-  <title>Python Automation Plan · Study Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="theme.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0d1114" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-title" content="Study Hub" />
+<title>Study Hub</title>
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background-color:#0d1114;background-image:linear-gradient(rgba(128,150,170,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(128,150,170,.045) 1px,transparent 1px);background-size:24px 24px;color:#d5dce2;font:15px/1.5 "Segoe UI",Arial,sans-serif}body.checking .gate{visibility:hidden}.gate{width:100%;max-width:360px;padding:26px 24px;border:1px solid #364049;border-left:3px solid #4ea1ff;border-radius:4px;background:#141a1f}.mark{display:grid;width:30px;height:30px;place-items:center;margin-bottom:14px;border:1px solid #364049;border-radius:2px;color:#4ea1ff;font:600 .75rem/1 Consolas,monospace}h1{margin:0 0 4px;color:#f0f3f6;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase}p{margin:0 0 18px;color:#8a96a2;font-size:.88rem}input[type=password]{width:100%;padding:10px 12px;border:1px solid #364049;border-radius:4px;background:#0a0d10;color:#d5dce2;font:inherit}input[type=password]:focus{outline:2px solid #4ea1ff;outline-offset:1px}.remember{display:flex;gap:8px;align-items:center;margin:12px 0 16px;color:#8a96a2;font-size:.85rem}button{width:100%;padding:10px;border:1px solid rgba(78,161,255,.55);border-radius:4px;background:rgba(78,161,255,.12);color:#dcebff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6;cursor:default}.msg{min-height:1.4em;margin-top:12px;color:#ff5d5d;font:.84rem/1.4 Consolas,monospace}</style>
 </head>
-<body class="plan-page">
-  <noscript>This page needs JavaScript to show the plan.</noscript>
-  <script>
-    // Plan content. The page layout and behaviour come from plan.js.
-    window.PLAN = {
-      "key": "python_automation_6week_study_plan_slides_v1",
-      "sheetNo": "SH-103",
-      "name": "Python automation",
-      "title": "Python Automation 6-Week Plan",
-      "rev": "V1",
-      "unit": "Week",
-      "dateLabel": "Length",
-      "dateValue": "6 weeks",
-      "lead": "Six weeks from Python basics to industrial data: CSV logging, alarms and reports, Modbus and OPC-UA, a SQLite historian, and a live Streamlit dashboard. Everything runs against free simulators.",
-      "loadTitle": "Setup",
-      "loadRows": [
-        [
-          "Python",
-          "3.11+ with venv"
-        ],
-        [
-          "Libraries",
-          "pandas, pymodbus, asyncua, streamlit"
-        ],
-        [
-          "Simulators",
-          "ModRSsim2, Diagslave, Prosys"
-        ],
-        [
-          "Effort",
-          "~4–6 h / week"
-        ]
-      ],
-      "notes": [
-        {
-          "title": "Simulators, not hardware",
-          "text": "Modbus and OPC-UA weeks use free simulators as the device, so nothing needs a real PLC."
-        },
-        {
-          "title": "Commit every week",
-          "text": "Each deliverable goes into one repo; Week 6 turns it into the portfolio."
-        },
-        {
-          "title": "Reference plan",
-          "text": "Study Plan V2 is the main plan. Use this one as a deep-dive on the Python side."
+<body class="checking">
+<form class="gate" id="gateForm" autocomplete="off">
+<div class="mark" aria-hidden="true">SH</div>
+<h1>Study Hub</h1>
+<p>This site is private. Enter the password to continue.</p>
+<label for="gatePassword" style="position:absolute;left:-9999px">Password</label>
+<input type="password" id="gatePassword" placeholder="Password" autocomplete="current-password" />
+<label class="remember"><input type="checkbox" id="gateRemember" checked /> Remember on this device</label>
+<button type="submit" id="gateButton">Unlock</button>
+<div class="msg" id="gateMessage" role="alert"></div>
+</form>
+<script id="studyhub-payload" type="application/json">{"v":1,"salt":"QR09ITuKbh8WBs7q4rVIlg==","iter":600000,"iv":"LqKhxfYB5Um+YZtf","ct":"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"}</script>
+<script>(function gateMain() {
+      var STORE = 'studyhub_unlock_v1';
+      var payload = JSON.parse(document.getElementById('studyhub-payload').textContent);
+      var form = document.getElementById('gateForm');
+      var input = document.getElementById('gatePassword');
+      var remember = document.getElementById('gateRemember');
+      var message = document.getElementById('gateMessage');
+      var button = document.getElementById('gateButton');
+
+      function fromBase64(text) {
+        var binary = atob(text);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      }
+      function toBase64(bytes) {
+        var binary = '';
+        for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+      function readStored() {
+        var raw = null;
+        try { raw = localStorage.getItem(STORE) || sessionStorage.getItem(STORE); } catch (e) { raw = null; }
+        try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+      }
+      function forget() {
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        try { sessionStorage.removeItem(STORE); } catch (e) {}
+      }
+      function decrypt(key) {
+        return crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: fromBase64(payload.iv) }, key, fromBase64(payload.ct)
+        ).then(function (plain) { return new TextDecoder().decode(plain); });
+      }
+      // Replace the whole document with the decrypted page. Must wait until the gate page has
+      // finished loading: calling document.open() while it is still parsing inserts the page
+      // into the gate instead of replacing it (keeping the gate's styles, losing the page's <head>).
+      function render(html) {
+        function swap() {
+          document.open();
+          document.write(html);
+          document.close();
         }
-      ],
-      "sheets": [
-        {
-          "id": "1",
-          "kicker": "Phase 1 — Python foundations for industry (weeks 1–2)",
-          "title": "Environment setup + file I/O + time-series basics",
-          "effort": "~5 hrs",
-          "tasks": [
-            {
-              "id": "w1-1",
-              "tag": "Setup",
-              "title": "Python environment",
-              "desc": "Install Python 3.11+, VS Code, and these libraries: pyserial, pandas, matplotlib, opcua, streamlit. Use venv — not conda."
-            },
-            {
-              "id": "w1-2",
-              "tag": "File I/O",
-              "title": "CSV read/write with pandas",
-              "desc": "Read sensor logs from CSV, filter by timestamp, compute rolling averages. This is 80% of what industrial Python scripts actually do."
-            },
-            {
-              "id": "w1-3",
-              "tag": "Time-series",
-              "title": "Timestamps + datetime",
-              "desc": "Parse timestamps, resample data by minute/hour, detect gaps in data. Industrial logs always have messy timestamps."
-            },
-            {
-              "id": "w1-4",
-              "tag": "Scripting",
-              "title": "Scheduled tasks + loops",
-              "desc": "Write a script that polls a value every N seconds and writes to CSV. Use time.sleep() and while True loops — basic but essential."
-            }
-          ],
-          "code": "import pandas as pd, time, csv\nfrom datetime import datetime\n\n# Simulate a sensor read every 5 sec\nwith open('log.csv','a',newline='') as f:\n    writer = csv.writer(f)\n    while True:\n        temp = 72.4  # replace with real read\n        writer.writerow([datetime.now(), temp])\n        f.flush()\n        time.sleep(5)",
-          "tip": "",
-          "deliverable": {
-            "label": "Week 1 deliverable",
-            "text": "Script that simulates sensor data, logs to CSV every 5 seconds, and prints a rolling 1-minute average."
-          }
-        },
-        {
-          "id": "2",
-          "kicker": "Phase 1 — Python foundations for industry (weeks 1–2)",
-          "title": "Data analysis + basic visualisation",
-          "effort": "~5 hrs",
-          "tasks": [
-            {
-              "id": "w2-1",
-              "tag": "Pandas",
-              "title": "Alarm detection logic",
-              "desc": "Flag rows where temp > threshold. Count alarm events per hour. This is exactly what SCADA alarm historians do — you're replicating the logic."
-            },
-            {
-              "id": "w2-2",
-              "tag": "Visualisation",
-              "title": "Matplotlib trend plots",
-              "desc": "Plot temperature vs time, add threshold lines, shade alarm zones in red. Export as PNG — use this in your portfolio."
-            },
-            {
-              "id": "w2-3",
-              "tag": "Excel output",
-              "title": "openpyxl reports",
-              "desc": "Write a daily summary report to Excel with openpyxl — min, max, avg, alarm count per tag. Engineers in plants still live in Excel."
-            },
-            {
-              "id": "w2-4",
-              "tag": "Error handling",
-              "title": "try/except + logging",
-              "desc": "Industrial scripts run 24/7. Wrap everything in try/except. Use Python's logging module — not print(). Log to file with timestamps."
-            }
-          ],
-          "code": "",
-          "tip": "",
-          "deliverable": {
-            "label": "Week 2 deliverable",
-            "text": "Script reads Week 1 CSV, detects alarms, plots a trend chart with alarm zones, exports an Excel summary. Screenshot this for GitHub."
-          }
-        },
-        {
-          "id": "3",
-          "kicker": "Phase 2 — Serial comms + industrial protocols (weeks 3–4)",
-          "title": "Serial comms — Modbus RTU/TCP with pyserial + pymodbus",
-          "effort": "~6 hrs",
-          "tasks": [
-            {
-              "id": "w3-1",
-              "tag": "Modbus",
-              "title": "Modbus RTU over pyserial",
-              "desc": "Read holding registers from a simulated Modbus device. Use ModRSsim2 (free simulator) as your slave device — no hardware needed."
-            },
-            {
-              "id": "w3-2",
-              "tag": "Modbus TCP",
-              "title": "pymodbus client",
-              "desc": "Connect to a Modbus TCP simulator (Diagslave free). Read coils, holding registers. Write a coil to toggle a simulated output."
-            },
-            {
-              "id": "w3-3",
-              "tag": "Register map",
-              "title": "Decode register values",
-              "desc": "Real sensors use register maps — a float is split across 2 registers. Learn to decode with struct.unpack(). This trips up a lot of freshers."
-            },
-            {
-              "id": "w3-4",
-              "tag": "Polling loop",
-              "title": "Multi-tag polling",
-              "desc": "Poll 5 tags every 1 second, store in pandas DataFrame, detect if any tag stops responding. Add reconnect logic on timeout."
-            }
-          ],
-          "code": "from pymodbus.client import ModbusTcpClient\nimport struct\n\nclient = ModbusTcpClient('127.0.0.1', port=502)\nclient.connect()\n\nresult = client.read_holding_registers(0, count=2, slave=1)\nraw = result.registers\n# Decode two 16-bit registers as a 32-bit float\nvalue = struct.unpack('>f', struct.pack('>HH', raw[0], raw[1]))[0]\nprint(f\"Temperature: {value:.2f} degC\")\nclient.close()",
-          "tip": "",
-          "deliverable": {
-            "label": "Week 3 deliverable",
-            "text": "Python Modbus poller that reads 5 tags from ModRSsim2, logs to CSV, and prints an alarm if any tag exceeds its limit. Commit to GitHub."
-          }
-        },
-        {
-          "id": "4",
-          "kicker": "Phase 2 — Serial comms + industrial protocols (weeks 3–4)",
-          "title": "OPC-UA — the language of modern SCADA",
-          "effort": "~6 hrs",
-          "tasks": [
-            {
-              "id": "w4-1",
-              "tag": "OPC-UA",
-              "title": "opcua-asyncio client",
-              "desc": "Connect to a free OPC-UA server (Prosys OPC UA Simulation Server). Browse the node tree, read temperature and pressure tags by NodeId."
-            },
-            {
-              "id": "w4-2",
-              "tag": "Subscriptions",
-              "title": "Data change subscriptions",
-              "desc": "Don't poll — subscribe. OPC-UA pushes data when it changes. Set up a subscription handler — this is how real SCADA historians work."
-            },
-            {
-              "id": "w4-3",
-              "tag": "Historian",
-              "title": "Log to SQLite",
-              "desc": "Write OPC-UA tag values into a SQLite database (tag name, value, quality, timestamp). This mimics what AVEVA PI / OSIsoft does at a basic level."
-            },
-            {
-              "id": "w4-4",
-              "tag": "Quality codes",
-              "title": "Handle bad quality",
-              "desc": "OPC-UA tags have quality: Good, Uncertain, Bad. Filter out Bad quality values before logging. Critical for data integrity in real plants."
-            }
-          ],
-          "code": "from asyncua import Client\nimport asyncio, sqlite3\n\nasync def main():\n    async with Client(\"opc.tcp://localhost:4840\") as c:\n        node = c.get_node(\"ns=3;i=1001\")  # temp tag\n        val = await node.read_value()\n        quality = await node.read_data_value()\n        if str(quality.StatusCode) == \"Good\":\n            db = sqlite3.connect('historian.db')\n            db.execute(\"INSERT INTO tags VALUES(?,?,?)\", (\"Temperature\", val, str(quality.SourceTimestamp)))\n            db.commit()\n\nasyncio.run(main())",
-          "tip": "",
-          "deliverable": {
-            "label": "Week 4 deliverable",
-            "text": "OPC-UA client that subscribes to 3 tags from Prosys simulator, filters bad quality, and logs good values to SQLite. This is your strongest portfolio piece so far."
-          }
-        },
-        {
-          "id": "5",
-          "kicker": "Phase 3 — SCADA-relevant dashboard + portfolio project (weeks 5–6)",
-          "title": "Streamlit live dashboard — your visual portfolio centrepiece",
-          "effort": "~6 hrs",
-          "tasks": [
-            {
-              "id": "w5-1",
-              "tag": "Streamlit",
-              "title": "Live updating dashboard",
-              "desc": "Build a Streamlit page that reads your SQLite historian every 2 seconds and updates charts. Use st.empty() for live refresh — no page reload."
-            },
-            {
-              "id": "w5-2",
-              "tag": "KPI cards",
-              "title": "Current value + status",
-              "desc": "Show current temp/pressure as metric cards. Color them green/red based on limit breach. Looks like a real HMI overview screen."
-            },
-            {
-              "id": "w5-3",
-              "tag": "Trend chart",
-              "title": "Rolling 1-hour trend",
-              "desc": "Plot the last 60 minutes of each tag using Plotly (via st.plotly_chart). Add horizontal limit lines. Timestamp on x-axis in plant local time."
-            },
-            {
-              "id": "w5-4",
-              "tag": "Alarm table",
-              "title": "Active alarms list",
-              "desc": "Show a table of unacknowledged alarms with tag name, value, timestamp, and duration. Highlight HIGH alarms in amber, HIGH HIGH in red."
-            }
-          ],
-          "code": "",
-          "tip": "",
-          "deliverable": {
-            "label": "Week 5 deliverable",
-            "text": "A live Streamlit dashboard reading from your SQLite historian — KPI cards, trend chart, alarm table. Record a 60-second screen capture for your portfolio."
-          }
-        },
-        {
-          "id": "6",
-          "kicker": "Phase 3 — SCADA-relevant dashboard + portfolio project (weeks 5–6)",
-          "title": "Tie it together — GitHub portfolio + interview story",
-          "effort": "~4 hrs",
-          "tasks": [
-            {
-              "id": "w6-1",
-              "tag": "GitHub",
-              "title": "Clean repo + README",
-              "desc": "One repo: \"industrial-python-toolkit\". Folders: /modbus-logger, /opcua-historian, /scada-dashboard. README explains what each does and why it matters industrially."
-            },
-            {
-              "id": "w6-2",
-              "tag": "Demo video",
-              "title": "Screen record everything",
-              "desc": "60-second demo per project. Upload to LinkedIn as a post — \"Built a Python OPC-UA historian and dashboard. Here's how it works.\" Tag Siemens, ABB, Yokogawa."
-            },
-            {
-              "id": "w6-3",
-              "tag": "Interview story",
-              "title": "The STAR answer",
-              "desc": "\"Tell me about a project.\" Situation: no hardware access. Task: show industrial Python skills. Action: built Modbus + OPC-UA + dashboard stack. Result: live historian running."
-            },
-            {
-              "id": "w6-4",
-              "tag": "Resume line",
-              "title": "How to write it",
-              "desc": "\"Built Python-based data acquisition system using Modbus TCP and OPC-UA, logging to SQLite historian with real-time Streamlit dashboard for alarm monitoring.\""
-            }
-          ],
-          "code": "",
-          "tip": "",
-          "deliverable": {
-            "label": "Week 6 deliverable",
-            "text": "Clean GitHub repo live. LinkedIn post with demo video published. Resume updated. You now have a stronger Python automation portfolio than 90% of Indian automation freshers."
-          }
-        }
-      ]
-    };
-  </script>
-  <script src="plan.js"></script>
-  <script src="site.js"></script>
+        if (document.readyState === 'complete') setTimeout(swap, 0);
+        else window.addEventListener('load', function () { setTimeout(swap, 0); }, { once: true });
+      }
+      function showForm() {
+        document.body.classList.remove('checking');
+        input.focus();
+      }
+
+      if (!window.crypto || !crypto.subtle) {
+        document.body.classList.remove('checking');
+        message.textContent = 'This browser cannot unlock the page (needs HTTPS and a modern browser).';
+        button.disabled = true;
+        return;
+      }
+
+      var stored = readStored();
+      if (stored && stored.salt === payload.salt && stored.key) {
+        crypto.subtle.importKey('raw', fromBase64(stored.key), 'AES-GCM', false, ['decrypt'])
+          .then(decrypt)
+          .then(render)
+          .catch(function () { forget(); showForm(); });
+      } else {
+        showForm();
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!input.value) return;
+        button.disabled = true;
+        message.textContent = 'Unlocking…';
+        var derivedKey;
+        crypto.subtle.importKey('raw', new TextEncoder().encode(input.value), 'PBKDF2', false, ['deriveKey'])
+          .then(function (base) {
+            return crypto.subtle.deriveKey(
+              { name: 'PBKDF2', salt: fromBase64(payload.salt), iterations: payload.iter, hash: 'SHA-256' },
+              base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']
+            );
+          })
+          .then(function (key) { derivedKey = key; return decrypt(key); })
+          .then(function (html) {
+            return crypto.subtle.exportKey('raw', derivedKey).then(function (raw) {
+              var record = JSON.stringify({ salt: payload.salt, key: toBase64(new Uint8Array(raw)) });
+              try {
+                forget();
+                (remember.checked ? localStorage : sessionStorage).setItem(STORE, record);
+              } catch (e) {}
+              render(html);
+            });
+          })
+          .catch(function () {
+            button.disabled = false;
+            message.textContent = 'Wrong password.';
+            input.select();
+          });
+      });
+    })();</script>
 </body>
 </html>

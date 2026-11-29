@@ -1,379 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1114" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="apple-mobile-web-app-title" content="Study Hub" />
-  <title>Study Plan V3 · Study Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="theme.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0d1114" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="icon" href="icon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="apple-mobile-web-app-title" content="Study Hub" />
+<title>Study Hub</title>
+<style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background-color:#0d1114;background-image:linear-gradient(rgba(128,150,170,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(128,150,170,.045) 1px,transparent 1px);background-size:24px 24px;color:#d5dce2;font:15px/1.5 "Segoe UI",Arial,sans-serif}body.checking .gate{visibility:hidden}.gate{width:100%;max-width:360px;padding:26px 24px;border:1px solid #364049;border-left:3px solid #4ea1ff;border-radius:4px;background:#141a1f}.mark{display:grid;width:30px;height:30px;place-items:center;margin-bottom:14px;border:1px solid #364049;border-radius:2px;color:#4ea1ff;font:600 .75rem/1 Consolas,monospace}h1{margin:0 0 4px;color:#f0f3f6;font-size:1.2rem;letter-spacing:.08em;text-transform:uppercase}p{margin:0 0 18px;color:#8a96a2;font-size:.88rem}input[type=password]{width:100%;padding:10px 12px;border:1px solid #364049;border-radius:4px;background:#0a0d10;color:#d5dce2;font:inherit}input[type=password]:focus{outline:2px solid #4ea1ff;outline-offset:1px}.remember{display:flex;gap:8px;align-items:center;margin:12px 0 16px;color:#8a96a2;font-size:.85rem}button{width:100%;padding:10px;border:1px solid rgba(78,161,255,.55);border-radius:4px;background:rgba(78,161,255,.12);color:#dcebff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6;cursor:default}.msg{min-height:1.4em;margin-top:12px;color:#ff5d5d;font:.84rem/1.4 Consolas,monospace}</style>
 </head>
-<body class="plan-page">
-  <noscript>This page needs JavaScript to show the plan.</noscript>
-  <script>
-    // Study Plan V3: Process Automation to Gulf Controls Engineer (prepared 29 November 2026).
-    // Content follows Roadmap.txt; layout and behaviour come from plan.js.
-    window.PLAN = {
-      key: 'study_plan_v3_process_automation_v1',
-      sheetNo: 'SH-104',
-      name: 'Study Plan V3',
-      title: 'Study Plan V3',
-      rev: 'V3',
-      unit: 'Month',
-      dateLabel: 'Runs',
-      dateValue: 'Dec 2026 – Jun 2027',
-      lead: 'Process automation to Gulf controls engineer. Seven months, about 6 hours a week on Saturdays and Sundays. Main track: process automation, aimed at Gulf DCS/SIS control-systems roles. Robotics is parked, not abandoned.',
-      loadTitle: 'Weekly rhythm',
-      loadRows: [
-        ['Saturday · main topic', '~3 h'],
-        ['Sunday · practice', '1.5 h'],
-        ['Sunday · code lab', '1.5 h'],
-        ['Weekdays · Python (optional)', '~20 min × 4'],
-        ['Drawings habit at work', '~30 min / wk'],
-        ['Every 4th weekend', 'light / off']
-      ],
-      notes: [
-        { title: 'If time runs short', text: 'Protect in this order: 1) Saturday main topic, 2) SCL code lab, 3) weekday Python.' },
-        { title: 'If you have more time', text: 'Spend it on the capstone, not on skipping ahead. Extra hours speed up reading, simulation and portfolio work, not commissioning, loop checks or FAT/SAT.' },
-        { title: 'Saturday recap', text: 'Start each Saturday with a 15-minute recap of last weekend.' },
-        { title: 'Burnout rules', text: 'Never skip two weekends in a row. Rest weekends are part of the plan. If a month gets away from you, drop its extras, not the main topic.', due: true }
-      ],
-      sheets: [
-        {
-          id: '1', title: 'SCL foundations', dates: 'Dec 2026',
-          kicker: 'Goal: write clean SCL from a blank page and fully understand the Python project you showed in interviews.',
-          meta: [['Code lab', 'Own your Python project'], ['Python', 'Functions, modules, errors, file I/O']],
-          groups: [
-            { name: 'Weekend 1', tasks: [
-              { id: 'm1-w1-sat', tag: 'Sat', title: 'SCL syntax, data types, operators, IF and CASE; set up an S7-1200 project in TIA Portal with PLCSIM' },
-              { id: 'm1-w1-sun', tag: 'Sun', title: 'Rewrite one ladder snippet (start/stop latch with overload fault) in SCL' },
-              { id: 'm1-w1-lab', tag: 'Code lab', title: 'Read your Python project line by line and write a one-line comment on anything you cannot explain' }
-            ]},
-            { name: 'Weekend 2', tasks: [
-              { id: 'm1-w2-sat', tag: 'Sat', title: 'Loops (FOR, WHILE, REPEAT), arrays, and why long loops are dangerous in a cyclic scan' },
-              { id: 'm1-w2-sun', tag: 'Sun', title: 'Rewrite two more snippets: a timer-based one and a counter-based one' },
-              { id: 'm1-w2-lab', tag: 'Code lab', title: 'Fill the gaps your comments revealed, starting with functions and modules' }
-            ]},
-            { name: 'Weekend 3', tasks: [
-              { id: 'm1-w3-sat', tag: 'Sat', title: 'Function blocks and instance DBs, with IN, OUT, IN_OUT, STAT and TEMP sections' },
-              { id: 'm1-w3-sun', tag: 'Sun', title: 'Build a motor FB with fault handling' },
-              { id: 'm1-w3-lab', tag: 'Code lab', title: 'Error handling and file I/O' }
-            ]},
-            { name: 'Weekend 4', tasks: [
-              { id: 'm1-w4-sat', tag: 'Sat', title: 'PLC data types (UDTs) and STRUCT, used inside your FB' },
-              { id: 'm1-w4-sun', tag: 'Sun', title: 'Review the month and rest if you need to' }
-            ]}
-          ],
-          deliverable: { label: 'Deliverable', text: 'A motor FB in SCL using a UDT, tested in PLCSIM, on GitHub with a README. Plus your annotated Python project.' },
-          milestone: { label: 'Done when', text: 'You can explain how a long loop affects scan time and write an FB without copying one.' }
-        },
-        {
-          id: '2', title: 'Process control and alarms', dates: 'Jan 2027',
-          kicker: 'Goal: understand how real process loops and alarm systems are designed, and apply it to your own HMI work.',
-          meta: [['Code lab', 'SCL FBs, state machines'], ['Python', 'Virtual environments, Git']],
-          groups: [
-            { name: 'Weekend 1', tasks: [
-              { id: 'm2-w1-sat', tag: 'Sat', title: 'PID concepts (P, I, D roles, manual and auto, bumpless transfer, anti-windup) and basic tuning in PLCSIM with PID_Compact on a simulated tank' },
-              { id: 'm2-w1-sun', tag: 'Sun', title: 'SCL scaling function and a first version of an alarm FB' },
-              { id: 'm2-w1-lab', tag: 'Code lab', title: 'Virtual environments and Git basics' }
-            ]},
-            { name: 'Weekend 2', tasks: [
-              { id: 'm2-w2-sat', tag: 'Sat', title: 'Cascade, ratio and split-range control (concepts and where each is used)' },
-              { id: 'm2-w2-sun', tag: 'Sun', title: 'SCL CASE state machine, for example pump duty/standby' },
-              { id: 'm2-w2-lab', tag: 'Code lab', title: 'Keep reading your Python project, now using Git' }
-            ]},
-            { name: 'Weekend 3', tasks: [
-              { id: 'm2-w3-sat', tag: 'Sat', title: 'Alarm management basics (ISA-18.2): philosophy, priorities, flooding, chattering, deadband and delay' },
-              { id: 'm2-w3-sun', tag: 'Sun', title: 'Improve the alarm FB with deadband, on-delay and acknowledge' }
-            ]},
-            { name: 'Weekend 4', tasks: [
-              { id: 'm2-w4-sat', tag: 'Sat', title: 'HMI design principles (ISA-101): muted colors, color for abnormal conditions, screen hierarchy' },
-              { id: 'm2-w4-sun', tag: 'Sun', title: 'Review and rest if needed' }
-            ]}
-          ],
-          deliverable: { label: 'Deliverable', text: 'An alarm rationalization sheet for one HMI you built (tag, setpoint, priority, consequence, operator action).' },
-          milestone: { label: 'Done when', text: 'You can explain why every alarm on that sheet exists and what the operator should do.' }
-        },
-        {
-          id: '3', title: 'Electrical drawings (reading only)', dates: 'Feb 2027',
-          kicker: 'Goal: read real drawings fluently. You do not need to draw or design them; your colleagues handle EPLAN.',
-          meta: [['Code lab', 'SCL motor FB for a real circuit'], ['Python', 'Refactor the Modbus logger']],
-          groups: [
-            { name: 'Weekend 1', tasks: [
-              { id: 'm3-w1-sat', tag: 'Sat', title: 'Drawing structure (title page, index, page layout), symbols, power circuit versus control circuit, cross-references' },
-              { id: 'm3-w1-sun', tag: 'Sun', title: 'Trace one real circuit on a printout or PDF: pushbutton to contactor coil to feedback contact' }
-            ]},
-            { name: 'Weekend 2', tasks: [
-              { id: 'm3-w2-sat', tag: 'Sat', title: 'PLC I/O pages, terminal and wire numbering, sink/source (NPN/PNP) wiring' },
-              { id: 'm3-w2-sun', tag: 'Sun', title: 'Build an I/O list from a real drawing (tag, description, type, terminal, PLC address)' }
-            ]},
-            { name: 'Weekend 3', tasks: [
-              { id: 'm3-w3-sat', tag: 'Sat', title: 'Ask your EPLAN colleagues for an hour on navigation: device tags, cross-references and the navigator view' },
-              { id: 'm3-w3-sun', tag: 'Sun', title: 'Fault-tracing scenarios with a colleague ("motor won\'t start, here is the drawing"); trace each without help' }
-            ]},
-            { name: 'Weekend 4', tasks: [
-              { id: 'm3-w4-sat', tag: 'Sat', title: 'Redlines and as-built discipline: marking differences found on site for someone else to update' },
-              { id: 'm3-w4-sun', tag: 'Sun', title: 'Review and rest if needed' }
-            ]},
-            { name: 'Code lab and Python', tasks: [
-              { id: 'm3-lab', tag: 'Code lab', title: 'Write an SCL motor FB that matches a real circuit, including feedback-fault logic' },
-              { id: 'm3-py', tag: 'Python', title: 'Refactor your Modbus logger into modules with logging and a config file' }
-            ]}
-          ],
-          deliverable: { label: 'Deliverable', text: 'One annotated drawing, an I/O list, and three written fault traces.' },
-          milestone: { label: 'Done when', text: 'You can trace a start command from the HMI through the PLC output to the contactor and back through the feedback contact on a real drawing.' }
-        },
-        {
-          id: '4', title: 'Instrumentation and loops', dates: 'Mar 2027',
-          kicker: 'Goal: understand the field instruments behind your PLC tags.',
-          meta: [['Code lab', 'SCL sequencer'], ['Python', 'pytest']],
-          groups: [
-            { name: 'Weekend 1', tasks: [
-              { id: 'm4-w1-sat', tag: 'Sat', title: 'P&ID reading (ISA symbols, tag naming, line types)' },
-              { id: 'm4-w1-sun', tag: 'Sun', title: 'Annotate a sample P&ID, listing every instrument and control loop' }
-            ]},
-            { name: 'Weekend 2', tasks: [
-              { id: 'm4-w2-sat', tag: 'Sat', title: '4 to 20 mA, HART, and transmitter types (pressure, level, flow, RTD and thermocouple)' },
-              { id: 'm4-w2-sun', tag: 'Sun', title: 'Build a scaling and diagnostics block in SCL for a 4 to 20 mA input, including wire-break detection' }
-            ]},
-            { name: 'Weekend 3', tasks: [
-              { id: 'm4-w3-sat', tag: 'Sat', title: 'Control valves (air-to-open and air-to-close, fail positions, positioners) and loop diagrams' },
-              { id: 'm4-w3-sun', tag: 'Sun', title: 'Write a loop-check procedure for one loop' }
-            ]},
-            { name: 'Weekend 4', tasks: [
-              { id: 'm4-w4-sat', tag: 'Sat', title: 'Month-4 checkpoint: review Cedas exposure (loop checks, FAT, site work) and your weekend rhythm; adjust the remaining months' },
-              { id: 'm4-w4-sun', tag: 'Sun', title: 'Rest or catch up' }
-            ]},
-            { name: 'Code lab and Python', tasks: [
-              { id: 'm4-lab', tag: 'Code lab', title: 'SCL sequencer (fill, heat, hold, drain)' },
-              { id: 'm4-py', tag: 'Python', title: 'Add tests with pytest' }
-            ]}
-          ],
-          deliverable: { label: 'Deliverable', text: 'A loop-check sheet you actually use on a project, plus an annotated P&ID.' },
-          milestone: { label: 'Done when', text: 'You can walk a loop from field transmitter to PLC tag to HMI value to control valve and say what each failure would look like.' }
-        },
-        {
-          id: '5', title: 'Safety and SIS foundations', dates: 'Apr 2027',
-          kicker: 'Goal: know what safety systems are, how they differ from control systems, and how safety requirements are documented.',
-          meta: [['Code lab', 'SCL style, interlock structure'], ['Python', 'pandas basics']],
-          groups: [
-            { name: 'Weekend 1', tasks: [
-              { id: 'm5-w1-sat', tag: 'Sat', title: 'Functional safety concepts: IEC 61511 lifecycle, SIL, and why a safety system is kept separate from the control system' },
-              { id: 'm5-w1-sun', tag: 'Sun', title: 'Write a half-page summary in your own words' }
-            ]},
-            { name: 'Weekend 2', tasks: [
-              { id: 'm5-w2-sat', tag: 'Sat', title: 'Cause-and-effect matrices and ESD versus normal control' },
-              { id: 'm5-w2-sun', tag: 'Sun', title: 'Build a C&E matrix for a sample process (tank with high level, high temperature, low flow)' }
-            ]},
-            { name: 'Weekend 3', tasks: [
-              { id: 'm5-w3-sat', tag: 'Sat', title: 'Machine safety: ISO 13849 and performance levels, E-stop categories, safety relays, light curtains, door interlocks' },
-              { id: 'm5-w3-sun', tag: 'Sun', title: 'Run one calculation in the free SISTEMA tool' }
-            ]},
-            { name: 'Weekend 4', tasks: [
-              { id: 'm5-w4-sat', tag: 'Sat', title: 'Recognize safety PLCs (Siemens F-CPU, GuardLogix) and know that you do not modify safety code without authorization' },
-              { id: 'm5-w4-sun', tag: 'Sun', title: 'Review and rest if needed' }
-            ]},
-            { name: 'Code lab and Python', tasks: [
-              { id: 'm5-lab', tag: 'Code lab', title: 'SCL style: naming rules, comments, interlock structure, indirect addressing' },
-              { id: 'm5-py', tag: 'Python', title: 'pandas basics' }
-            ]}
-          ],
-          deliverable: { label: 'Deliverable', text: 'C&E matrix and one SISTEMA calculation.' },
-          milestone: { label: 'Done when', text: 'You can explain the difference between a control interlock and a safety function to someone non-technical.' }
-        },
-        {
-          id: '6', title: 'Networks and commissioning', dates: 'May 2027',
-          kicker: 'Goal: diagnose network faults and commission with discipline.',
-          meta: [['Code lab', 'SCL scan-time traps'], ['Python', 'Alarm-log analyzer']],
-          groups: [
-            { name: 'Weekend 1', tasks: [
-              { id: 'm6-w1-sat', tag: 'Sat', title: 'Wireshark on PROFINET (DCP discovery and cyclic frames)' },
-              { id: 'm6-w1-sun', tag: 'Sun', title: 'Capture and identify frames on your simulated setup' }
-            ]},
-            { name: 'Weekend 2', tasks: [
-              { id: 'm6-w2-sat', tag: 'Sat', title: 'EtherNet/IP and Modbus captures; managed switches, VLAN basics, IP planning' },
-              { id: 'm6-w2-sun', tag: 'Sun', title: 'Write a one-page network note for a sample plant' }
-            ]},
-            { name: 'Weekend 3', tasks: [
-              { id: 'm6-w3-sat', tag: 'Sat', title: 'VFD basics through Startdrive simulation: control word, status word, ramps, faults' },
-              { id: 'm6-w3-sun', tag: 'Sun', title: 'Build a VFD command and status interface in SCL' }
-            ]},
-            { name: 'Weekend 4', tasks: [
-              { id: 'm6-w4-sat', tag: 'Sat', title: 'FAT and SAT checklists, I/O checks, backups before every change, change logs, photographing everything, punch lists' },
-              { id: 'm6-w4-sun', tag: 'Sun', title: 'Write your personal commissioning checklist from your own on-site notes' }
-            ]},
-            { name: 'Code lab and Python', tasks: [
-              { id: 'm6-lab', tag: 'Code lab', title: 'SCL scan-time traps' },
-              { id: 'm6-py', tag: 'Python', title: 'Alarm-log analyzer on simulated process data' }
-            ]}
-          ],
-          deliverable: { label: 'Deliverable', text: 'Your commissioning checklist and network notes.' },
-          milestone: { label: 'Done when', text: 'You can open a capture, say which device is talking to which, and spot a missing or misconfigured device.' }
-        },
-        {
-          id: '7', title: 'DCS concepts and capstone', dates: 'Jun 2027',
-          kicker: 'Goal: connect everything into one project and understand how DCS differs from PLC/SCADA.',
-          meta: [['Code lab', 'Capstone logic in SCL'], ['Python', 'README and polish']],
-          groups: [
-            { name: 'Weekends 1 and 2 · DCS architecture', tasks: [
-              { id: 'm7-dcs-1', tag: 'DCS', title: 'DCS architecture: controllers, redundancy, remote I/O, historian, engineering and operator stations' },
-              { id: 'm7-dcs-2', tag: 'DCS', title: 'ISA-88 batch basics' },
-              { id: 'm7-dcs-3', tag: 'DCS', title: 'Pick one platform (PCS 7, DeltaV, 800xA or Experion) and read vendor documentation' },
-              { id: 'm7-dcs-4', tag: 'DCS', title: 'Ask a contact already working in the Gulf which platform their projects use' }
-            ]},
-            { name: 'Weekends 3 and 4 · Capstone: tank with heating and a circulation pump', tasks: [
-              { id: 'm7-cap-1', tag: 'Capstone', title: 'P&ID and control narrative' },
-              { id: 'm7-cap-2', tag: 'Capstone', title: 'I/O list and cause-and-effect matrix' },
-              { id: 'm7-cap-3', tag: 'Capstone', title: 'Alarm list following ISA-18.2 principles' },
-              { id: 'm7-cap-4', tag: 'Capstone', title: 'SCL function blocks (motor, valve, alarm, sequencer), tested in PLCSIM' },
-              { id: 'm7-cap-5', tag: 'Capstone', title: 'HMI built to ISA-101 principles' },
-              { id: 'm7-cap-6', tag: 'Capstone', title: 'FAT checklist' },
-              { id: 'm7-cap-7', tag: 'Optional', title: 'Python historian and alarm analyzer' },
-              { id: 'm7-cap-8', tag: 'Capstone', title: 'Put it on GitHub with a README and a short screen recording' }
-            ]}
-          ],
-          tip: 'Timing: your plan was to apply to the Gulf after 12 to 18 months of India experience. This roadmap ends in June 2027, before that window opens, so the capstone will be ready when applications start. End-of-Month-7 checkpoint: capstone done? Update your resume and GitHub, and start preparing for Gulf applications as your India experience approaches 12 months.',
-          deliverable: { label: 'Deliverable', text: 'Capstone project pack: the process unit project you walk through in an interview.' },
-          milestone: { label: 'Done when', text: 'You can walk through the capstone in three minutes: the process, the logic structure in SCL, the alarm philosophy, and what you tested.' }
-        },
+<body class="checking">
+<form class="gate" id="gateForm" autocomplete="off">
+<div class="mark" aria-hidden="true">SH</div>
+<h1>Study Hub</h1>
+<p>This site is private. Enter the password to continue.</p>
+<label for="gatePassword" style="position:absolute;left:-9999px">Password</label>
+<input type="password" id="gatePassword" placeholder="Password" autocomplete="current-password" />
+<label class="remember"><input type="checkbox" id="gateRemember" checked /> Remember on this device</label>
+<button type="submit" id="gateButton">Unlock</button>
+<div class="msg" id="gateMessage" role="alert"></div>
+</form>
+<script id="studyhub-payload" type="application/json">{"v":1,"salt":"QR09ITuKbh8WBs7q4rVIlg==","iter":600000,"iv":"C8LiWYeJ0JEz/pMQ","ct":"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"}</script>
+<script>(function gateMain() {
+      var STORE = 'studyhub_unlock_v1';
+      var payload = JSON.parse(document.getElementById('studyhub-payload').textContent);
+      var form = document.getElementById('gateForm');
+      var input = document.getElementById('gatePassword');
+      var remember = document.getElementById('gateRemember');
+      var message = document.getElementById('gateMessage');
+      var button = document.getElementById('gateButton');
 
-        // ---------- Reference sheets ----------
-        {
-          id: 'why', info: true, title: 'The decision: why this track',
-          kicker: 'Main track: process automation, aimed at Gulf DCS/SIS control-systems roles. Robotics is parked, not abandoned.',
-          sections: [
-            { heading: 'Why this track', items: [
-              'Your current job already builds it. You do PLC logic and HMI for small-to-medium process industries, which is the base of a control-systems engineer in oil and gas, power and water. Robotics would mean changing jobs and starting at the bottom of a new stack, because robot roles ask for hands-on robot experience that Cedas cannot give you.',
-              'Both paths are experience-gated, so put your effort where your experience is already accumulating. Gulf control-systems postings skew senior (typically 5 to 12 years), and every year at Cedas counts toward them.',
-              'The Gulf ceiling is higher and more durable than the India robotics pay data suggests. Aggregator salary data is noisy, so treat all figures as rough.',
-              'Process skills carry over into robotics later. Safety, networking, electrical work, PLC logic and commissioning habits are shared. Robot-specific skills (RAPID, KRL, frames) can be learned in months once a robot job exists.'
-            ]},
-            { heading: 'Risks to keep in mind', items: [
-              'It takes years to reach the senior roles.',
-              'There are no free DCS simulators, so you learn concepts first and platform detail on the job.',
-              'Gulf hiring is affected by local-hiring policies (general market knowledge, not researched here).'
-            ]},
-            { heading: 'What would change this decision (review at Month 12)', due: true, text: 'A robotics integrator shows real interest in you, Cedas starts robot or vision projects, or you find you dislike process work.' }
-          ]
-        },
-        {
-          id: 'rhythm', info: true, title: 'Weekly rhythm',
-          kicker: 'Budget: about 6 hours a week, plus an optional 20-minute weekday Python habit.',
-          sections: [
-            { heading: 'The week', rows: [
-              ['Saturday · ~3 h', 'One new concept for the month\'s main topic, then build or test something with it straight away. Start with a 15-minute recap of last weekend.'],
-              ['Sunday · 1.5 h', 'Practice and extend Saturday\'s topic.'],
-              ['Sunday · 1.5 h', 'Code lab: Python in Month 1, SCL from Month 2 onward.'],
-              ['Weekdays · optional', 'About 20 minutes of Python, roughly four days a week.'],
-              ['Every 4th weekend', 'Keep it light or take it off. Months 4 and 5 are dense, and a rest weekend costs less than quitting in Month 5.']
-            ]},
-            { heading: 'If time runs short, protect in this order', ordered: true, items: ['Saturday main topic', 'SCL code lab', 'Weekday Python'] },
-            { heading: 'If you have more time', text: 'Extra hours speed up reading, simulation and portfolio building. They do not speed up commissioning, loop checks or FAT/SAT work, which depend on what projects Cedas actually has. Use spare time on the capstone rather than skipping ahead.' },
-            { heading: 'The drawings habit (no study time)', text: 'Whenever you work on a Cedas project, spend a few minutes opening the electrical drawing for the circuit you are programming and find your I/O points on the PLC pages. About 30 minutes a week, starting now. It keeps Month 3 from starting at zero.' }
-          ]
-        },
-        {
-          id: 'scl', info: true, title: 'SCL track',
-          kicker: 'Why it ranks above Python: control job descriptions list ladder, FBD and ST together, and it is how you write clean reusable logic at work. It also transfers to Rockwell Structured Text and CODESYS.',
-          sections: [
-            { heading: 'Progression', ordered: true, items: [
-              'Syntax, types, IF and CASE',
-              'Loops and arrays (with scan-time awareness)',
-              'Function blocks with instance DBs',
-              'UDTs and STRUCT',
-              'State machines and sequencers',
-              'Scaling, alarm and motor FBs',
-              'Style rules and indirect addressing',
-              'Capstone logic'
-            ]},
-            { heading: 'Tips', items: [
-              'Write in TIA Portal and test in PLCSIM. Siemens\' SCL programming manual for S7-1200/1500 (free from Siemens Industry Support) is the best reference.',
-              'Use SCL for math, loops, sequences and state machines. Use ladder where technicians need to read logic live. Knowing which to choose is an interview answer in itself.',
-              'The classic mistake: a long FOR or WHILE loop inside a cyclic scan that blows your scan time.'
-            ]}
-          ]
-        },
-        {
-          id: 'python', info: true, title: 'Python track',
-          kicker: 'Python is a differentiator, not a hiring gate for Gulf DCS roles, so it gets the weekday habit and a smaller share of weekend time.',
-          sections: [
-            { heading: 'Own the project you already have', ordered: true, items: [
-              'Read your Modbus, OPC-UA, SQLite and Streamlit project line by line; comment anything you cannot explain.',
-              'Learn the gaps (usually error handling, functions, and how SQLite and Streamlit connect).',
-              'Refactor: split into modules, add logging, a config file and a README, then add a few tests.',
-              'Rebuild one small part from scratch without looking. If you can, it is yours.'
-            ]},
-            { heading: 'Why', text: 'Being able to explain every line on your GitHub is worth more in an interview than a bigger project you half understand. Later optional step: pycomm3 for reading Rockwell tags from Python.' }
-          ]
-        },
-        {
-          id: 'resources', info: true, title: 'Resources and checkpoints',
-          kicker: 'All free or low-cost, all laptop-friendly.',
-          sections: [
-            { heading: 'Resources', items: [
-              'TIA Portal with PLCSIM and Startdrive for SCL, drives and simulation.',
-              'Studio 5000 Logix Emulate if you need Rockwell practice for Cedas projects.',
-              'Wireshark for PROFINET, EtherNet/IP and Modbus captures.',
-              'QElectroTech (free) for at most one small practice circuit; the goal is reading, not drawing.',
-              'SISTEMA (free, from IFA) for ISO 13849 calculations.',
-              'Siemens SCL programming manual for S7-1200/1500, and TIA Portal\'s built-in help.',
-              'Vendor manuals for drives (fault code tables and quick-start guides are excellent learning material).',
-              'Python: the official tutorial, plus pytest and pandas documentation.',
-              'Your own colleagues: EPLAN walkthroughs, real drawings, loop checks and FAT documents from live projects are worth more than any course.'
-            ]},
-            { heading: 'Checkpoints', head: ['When', 'Review'], rows: [
-              ['End of Month 4 · Mar 2027', 'Review honestly: what exposure is Cedas giving you (loop checks, FAT, site work)? Are you keeping to the weekend rhythm? Adjust the remaining months before they start, not after.'],
-              ['End of Month 7 · Jun 2027', 'Capstone done? Update your resume and GitHub. Start preparing for Gulf applications as your India experience approaches 12 months.'],
-              ['Month 12 · late 2027', 'Revisit the robotics question using the criteria on the decision sheet.']
-            ]}
-          ]
-        },
-        {
-          id: 'parked', info: true, title: 'Parked for now and burnout rules',
-          sections: [
-            { heading: 'Parked for now', items: [
-              'Industrial robotics (ABB, KUKA, Fanuc) and machine vision. ABB RobotStudio and RoboDK both offer free trials if you want to try them later. Reopen if Cedas starts robot work or a robotics employer shows interest.',
-              'Servo and motion control. Only if your projects start using servos.',
-              'FBD beyond recognition. SCL and ladder come first.',
-              'EtherCAT. Only if you encounter Beckhoff or EtherCAT servos.',
-              'Legacy PLCs (MicroLogix, SLC 500, PLC-5), Micro800, ControlNet and DeviceNet. Recognize them; do not study them.',
-              'DCS software hands-on. Not available for free; learn concepts now and platform detail on the job.'
-            ]},
-            { heading: 'Burnout rules', due: true, items: [
-              'Do not skip two weekends in a row.',
-              'Rest weekends are part of the plan, not failures.',
-              'A topic you understood shallowly this month will be tested again next month; do not re-study everything, just do the Saturday recap.',
-              'If a month gets away from you, drop its extras (code lab or Python), not the main topic.',
-              'Keep a one-line log each weekend: what you did, what broke, what you still do not understand.'
-            ]}
-          ]
-        },
-        {
-          id: 'interview', info: true, title: 'Interview talking points',
-          kicker: 'What you will have by the end.',
-          sections: [
-            { items: [
-              'A capstone you can walk through in three minutes: the process, the logic structure in SCL, the alarm philosophy, and what you tested.',
-              'A real answer on ladder versus SCL.',
-              'Experience reading drawings, building I/O lists and tracing faults.',
-              'Alarm and HMI design knowledge beyond "I built screens".',
-              'Safety awareness (control versus safety functions, C&E matrices, SIL concepts).',
-              'A Python project you can explain line by line.',
-              'An honest statement about DCS: concepts learned, platform detail to be picked up on the job.'
-            ]}
-          ]
+      function fromBase64(text) {
+        var binary = atob(text);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+      }
+      function toBase64(bytes) {
+        var binary = '';
+        for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+      function readStored() {
+        var raw = null;
+        try { raw = localStorage.getItem(STORE) || sessionStorage.getItem(STORE); } catch (e) { raw = null; }
+        try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+      }
+      function forget() {
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        try { sessionStorage.removeItem(STORE); } catch (e) {}
+      }
+      function decrypt(key) {
+        return crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: fromBase64(payload.iv) }, key, fromBase64(payload.ct)
+        ).then(function (plain) { return new TextDecoder().decode(plain); });
+      }
+      // Replace the whole document with the decrypted page. Must wait until the gate page has
+      // finished loading: calling document.open() while it is still parsing inserts the page
+      // into the gate instead of replacing it (keeping the gate's styles, losing the page's <head>).
+      function render(html) {
+        function swap() {
+          document.open();
+          document.write(html);
+          document.close();
         }
-      ]
-    };
-  </script>
-  <script src="plan.js"></script>
-  <script src="site.js"></script>
+        if (document.readyState === 'complete') setTimeout(swap, 0);
+        else window.addEventListener('load', function () { setTimeout(swap, 0); }, { once: true });
+      }
+      function showForm() {
+        document.body.classList.remove('checking');
+        input.focus();
+      }
+
+      if (!window.crypto || !crypto.subtle) {
+        document.body.classList.remove('checking');
+        message.textContent = 'This browser cannot unlock the page (needs HTTPS and a modern browser).';
+        button.disabled = true;
+        return;
+      }
+
+      var stored = readStored();
+      if (stored && stored.salt === payload.salt && stored.key) {
+        crypto.subtle.importKey('raw', fromBase64(stored.key), 'AES-GCM', false, ['decrypt'])
+          .then(decrypt)
+          .then(render)
+          .catch(function () { forget(); showForm(); });
+      } else {
+        showForm();
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!input.value) return;
+        button.disabled = true;
+        message.textContent = 'Unlocking…';
+        var derivedKey;
+        crypto.subtle.importKey('raw', new TextEncoder().encode(input.value), 'PBKDF2', false, ['deriveKey'])
+          .then(function (base) {
+            return crypto.subtle.deriveKey(
+              { name: 'PBKDF2', salt: fromBase64(payload.salt), iterations: payload.iter, hash: 'SHA-256' },
+              base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']
+            );
+          })
+          .then(function (key) { derivedKey = key; return decrypt(key); })
+          .then(function (html) {
+            return crypto.subtle.exportKey('raw', derivedKey).then(function (raw) {
+              var record = JSON.stringify({ salt: payload.salt, key: toBase64(new Uint8Array(raw)) });
+              try {
+                forget();
+                (remember.checked ? localStorage : sessionStorage).setItem(STORE, record);
+              } catch (e) {}
+              render(html);
+            });
+          })
+          .catch(function () {
+            button.disabled = false;
+            message.textContent = 'Wrong password.';
+            input.select();
+          });
+      });
+    })();</script>
 </body>
 </html>
